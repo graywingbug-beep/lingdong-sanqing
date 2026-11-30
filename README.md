@@ -10,7 +10,7 @@
 
 仓库：https://github.com/graywingbug-beep/lingdong-sanqing
 
-Release（手册 / 模板 / 资料包）：https://github.com/graywingbug-beep/lingdong-sanqing/releases/tag/v1.0.0
+Release（手册 / 模板 / 操作卡 / 资料包）：https://github.com/graywingbug-beep/lingdong-sanqing/releases/tag/v1.1.0
 
 ![预览](docs/preview.png)
 
@@ -75,7 +75,7 @@ python -m http.server 8000
 - `灵动三擎_操作手册.pptx`
 - `灵动三擎_操作手册.md`
 - `波动刹车模板.xlsx`
-- `灵动三擎_资料包.zip`（手册 + 模板 + 网站源码）
+- `美股腿操作卡_A4.pdf`（MA200 + 2% 缓冲，一页打印）\n- `灵动三擎_资料包.zip`（手册 + 模板 + 操作卡 + 网站源码）
 
 GitHub Release 同步上传这些附件。
 
