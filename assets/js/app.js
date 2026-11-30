@@ -307,6 +307,28 @@
     $("#glossaryBox").innerHTML = list.map(g => `<div class="gcard"><h4>${g.t}</h4><p>${g.d}</p><p class="small" style="color:var(--gold);margin-top:6px">例：${g.eg}</p></div>`).join("") || `<div class="muted">没有找到，换个词试试。</div>`;
   }
 
+  /* ---------- US leg judge ---------- */
+  window.LD.usJudge = function () {
+    const ma = +document.getElementById("usMa").value;
+    const c = +document.getElementById("usClose").value;
+    const st = document.getElementById("usState").value;
+    const out = document.getElementById("usOut");
+    if (!isFinite(ma) || !isFinite(c) || ma <= 0) { out.className = "callout bad"; out.innerHTML = "请输入有效的 MA200 和收盘价。"; return; }
+    const ub = ma * 1.02, lb = ma * 0.98;
+    let act = "", cls = "";
+    if (c >= lb && c <= ub) {
+      act = "价格在中间带内：保持原状态，什么都不做。"; cls = "";
+    } else if (st === "out") {
+      if (c > ub) { act = "收盘价突破上轨 → <b>次日买入</b>。"; cls = "good"; }
+      else { act = "空仓且未到上轨 → 继续空仓。"; cls = ""; }
+    } else {
+      if (c < lb) { act = "收盘价跌破下轨 → <b>次日赎回</b>，换美元短债/货币。"; cls = "bad"; }
+      else { act = "持仓且未破下轨 → 继续持有。"; cls = ""; }
+    }
+    out.className = "callout " + cls;
+    out.innerHTML = `上轨 = <b>${ub.toFixed(2)}</b>　下轨 = <b>${lb.toFixed(2)}</b><br>${act}`;
+  };
+
   /* ---------- downloads ---------- */
   function renderDownloads() {
     $("#downloadsBox").innerHTML = D.downloads.map(d => `

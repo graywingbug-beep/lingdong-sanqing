@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -254,11 +254,38 @@
         <li>自选 → 新建分组：ETF轮动组合、美股、黄金；</li>
         <li>个股页 → 指标 → 指标管理 → 新建，主图粘 MA20/60/200；</li>
         <li>条件单：黄金 20 日线上穿 60 日线 → 提醒；下穿 → 卖出；</li>
-        <li>美股跌破 200 日线 → 提醒赎回；</li>
+        <li>美股：跌破 MA200×0.98 → 提醒赎回；上穿 ×1.02 → 提醒买入；</li>
         <li>每天看一眼条件单列表是否触发。</li>
       </ol>
       <div id="futuList"></div>
       <div class="callout good">✅ 富途用 <code>CLOSE</code>，不是 <code>C</code>；条件单只负责防守，买入仍手动确认。</div>
+    </div>
+    <div class="card">
+      <h3>美股腿专项：MA200 + 2% 缓冲（两条线）</h3>
+      <p>纯 MA200 在震荡市会反复"假突破/假跌破"；给均线加一条 2% 的"防抖带"，换手更少、回撤更低。</p>
+      <div class="grid2">
+        <div>
+          <table class="t">
+            <tr><th>状态</th><th>触发条件</th><th>动作</th></tr>
+            <tr><td>空仓</td><td>收盘 &gt; MA200 × <b>1.02</b></td><td>买入</td></tr>
+            <tr><td>持仓</td><td>收盘 &lt; MA200 × <b>0.98</b></td><td>卖出</td></tr>
+            <tr><td>中间带</td><td>0.98×MA200 ~ 1.02×MA200</td><td>不动</td></tr>
+          </table>
+          <p class="small muted">只作用于美股 15% sleeve；持仓买基金/513100，空仓放美元短债/货币，不回 A 股。</p>
+        </div>
+        <div>
+          <h4 style="margin:0 0 8px;color:var(--navy)">🎮 操作判断器</h4>
+          <div class="slider-row" style="grid-template-columns:90px 1fr"><span>MA200</span><input id="usMa" type="number" value="100" step="0.01" style="padding:8px;border:1px solid var(--line);border-radius:8px;width:100%"></div>
+          <div class="slider-row" style="grid-template-columns:90px 1fr"><span>收盘价</span><input id="usClose" type="number" value="101" step="0.01" style="padding:8px;border:1px solid var(--line);border-radius:8px;width:100%"></div>
+          <div class="slider-row" style="grid-template-columns:90px 1fr"><span>当前状态</span><select id="usState" style="padding:8px;border:1px solid var(--line);border-radius:8px;width:100%"><option value="out">空仓</option><option value="in">持仓</option></select></div>
+          <button class="btn primary small" onclick="LD.usJudge()">判断</button>
+          <div id="usOut" class="callout" style="margin-top:10px">输入数字后点击"判断"。</div>
+        </div>
+      </div>
+      <div class="btns" style="margin-top:6px">
+        <a class="btn gold small" href="release/美股腿操作卡_A4.pdf" download>📄 下载 A4 操作卡（PDF）</a>
+      </div>
+      <div class="callout">⚠️ 2016-2026 大牛市里缓冲带会跑输纯 MA200（SPY 8.82% vs 10.69%）；它是"降回撤、少折腾"，不是"更高收益"。</div>
     </div>
     <div class="card"><button class="btn primary" data-done="l6">✅ 标记本课完成</button></div>
   </section>

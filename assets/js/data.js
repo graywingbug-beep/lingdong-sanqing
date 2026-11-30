@@ -169,6 +169,7 @@ window.LD_DATA = {
     { name: "操作手册 PPT", file: "release/灵动三擎_操作手册.pptx", desc: "可编辑，内部培训" },
     { name: "操作手册 Markdown", file: "release/灵动三擎_操作手册.md", desc: "纯文本，方便检索" },
     { name: "波动刹车模板", file: "release/波动刹车模板.xlsx", desc: "填净值自动算仓位" },
+    { name: "美股腿操作卡（A4）", file: "release/美股腿操作卡_A4.pdf", desc: "MA200+2% 缓冲规则，一页打印" },
     { name: "项目压缩包", file: "release/灵动三擎_资料包.zip", desc: "手册 + 模板 + 网站源码" }
   ]
 };
