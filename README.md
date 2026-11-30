@@ -6,7 +6,13 @@
 
 ## 在线访问
 
-部署完成后：`https://<你的 GitHub 用户名>.github.io/<仓库名>/`
+**https://graywingbug-beep.github.io/lingdong-sanqing/**
+
+仓库：https://github.com/graywingbug-beep/lingdong-sanqing
+
+Release（手册 / 模板 / 资料包）：https://github.com/graywingbug-beep/lingdong-sanqing/releases/tag/v1.0.0
+
+![预览](docs/preview.png)
 
 ## 本地打开
 
