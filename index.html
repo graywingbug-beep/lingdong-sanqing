@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>灵动三擎 · 新手训练营 | 从 0 到能按 SOP 执行的多资产入门课</title>
+<meta name="description" content="灵动三擎新手训练营：用 8 节课、互动测验、配置器与波动刹车计算器，带零基础学习者理解 60/20/15/5 多资产组合、约束、SOP 与风控。">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f3864'/><text y='.9em' x='50%' text-anchor='middle' font-size='58' fill='white'>擎</text></svg>">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="logo">擎</span> 灵动三擎 · 训练营</a>
+    <nav class="navlinks" id="navlinks"></nav>
+    <div class="progress-wrap" title="学习进度">
+      <div class="progress"><i id="pbar"></i></div>
+      <span class="progress-txt" id="ptxt">0/9</span>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div style="display:flex;gap:30px;align-items:center;flex-wrap:wrap">
+        <div style="flex:1;min-width:300px">
+          <h1>从 0 开始，学会<br><span class="accent">灵动三擎</span> 怎么想、怎么配、怎么做</h1>
+          <p class="lead">不需要编程，不需要会看复杂指标。8 节课 + 无限次互动练习，带你从"为什么分散"走到"每天照着 SOP 执行"。</p>
+          <div class="chips">
+            <span class="chip">🎯 零基础友好</span>
+            <span class="chip">🧮 配置器 / 刹车计算器</span>
+            <span class="chip">🎓 结业测验</span>
+            <span class="chip">📦 资料可下载</span>
+          </div>
+          <div class="btns">
+            <a class="btn primary" href="#l0">开始第 0 课 →</a>
+            <a class="btn ghost" href="#exam">直接做结业测验</a>
+          </div>
+        </div>
+        <div style="text-align:center">
+          <div class="ring" id="ring"><div id="ringTxt">0%</div></div>
+          <div class="small muted" style="margin-top:8px">完成课程 / 测验后自动升级</div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>60/20/15/5</b><span>ETF轮动 / 黄金 / 美股 / 现金</span></div>
+        <div class="stat"><b>6.06%</b><span>2016-2026 回测年化（0息、含约束）</span></div>
+        <div class="stat"><b>−8.14%</b><span>回测最大回撤</span></div>
+        <div class="stat"><b>3.25%</b><span>5% 分位年化（不是保本）</span></div>
+      </div>
+      <p class="small muted">数据口径：Scope A（单只 10% 只约束 ETF 轮动组合内 ETF）、0 息、1500 万账户、含约束；信息来源见页脚。</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+  <!-- L0 -->
+  <section class="lesson" id="l0">
+    <div class="lesson-head"><div class="lesson-icon">🧺</div><div><h2>第 0 课 · 为什么不能只押一个市场</h2><div class="sub">5 分钟 · 先建立"风险"的直觉</div></div></div>
+    <div class="card">
+      <h3>先看一个事实</h3>
+      <p>2016-2026 年，沪深300 的年化收益约 <b>3.0%</b>，但它的波动高达 <b>18.6%</b>。也就是说，你可能拿十年，收益和一年定期差不多，中间却要承受接近 20% 的上下起伏。</p>
+      <table class="t">
+        <tr><th>资产</th><th>2016-2026 年化</th><th>波动</th></tr>
+        <tr><td>沪深300</td><td>3.0%</td><td>18.6%</td></tr>
+        <tr><td>中证500</td><td>0.4%</td><td>22.5%</td></tr>
+        <tr><td>创业板</td><td>0.0%</td><td>29.8%</td></tr>
+        <tr><td>灵动三擎（B v2）</td><td><b>6.06%</b></td><td><b>5.3%</b></td></tr>
+      </table>
+      <div class="callout">💡 关键不是"哪个涨得多"，而是<b>同样的收益，能不能用更小的波动拿到</b>。这就是多资产分散的意义。</div>
+    </div>
+    <div class="card">
+      <h3>🎮 小互动：把鸡蛋放到几个篮子？</h3>
+      <p class="muted small">点击下面的按钮，看看两种做法的差别。</p>
+      <div class="btns">
+        <button class="btn primary" onclick="LD.showEgg('one')">全押 A 股</button>
+        <button class="btn gold" onclick="LD.showEgg('three')">三个引擎 + 缓冲</button>
+      </div>
+      <div id="eggOut" style="margin-top:14px"></div>
+    </div>
+    <div class="card">
+      <h3>本课要点</h3>
+      <ul>
+        <li>只看收益不看波动，是新手最容易犯的错；</li>
+        <li>不同资产的相关性低，组合后波动会明显下降；</li>
+        <li>灵动三擎的目标不是"最高收益"，是<b>用更稳的方式拿到合理收益</b>。</li>
+      </ul>
+      <button class="btn primary" data-done="l0">✅ 标记本课完成</button>
+    </div>
+  </section>
+
+  <!-- L1 -->
+  <section class="lesson" id="l1">
+    <div class="lesson-head"><div class="lesson-icon">🚂</div><div><h2>第 1 课 · 三个引擎 + 一个缓冲</h2><div class="sub">6 分钟 · 认识四个角色</div></div></div>
+    <div class="card">
+      <p>把组合想成一列火车：<b>三个引擎</b>提供动力，<b>一个缓冲</b>防止急刹时受伤。</p>
+      <div class="grid4">
+        <div class="engine e1"><div class="tag">引擎一 · 60%</div><div class="big">60%</div><div>ETF 轮动组合</div><div class="small" style="opacity:.9;margin-top:6px">A 股为主，含黄金/跨境（受总上限）</div></div>
+        <div class="engine e3"><div class="tag">引擎二 · 20%</div><div class="big">20%</div><div>黄金 518880</div><div class="small" style="opacity:.9;margin-top:6px">避险；20/60 日均线决定持有</div></div>
+        <div class="engine e2"><div class="tag">引擎三 · 15%</div><div class="big">15%</div><div>美股基金</div><div class="small" style="opacity:.9;margin-top:6px">长期上涨；200 日均线过滤</div></div>
+        <div class="engine e4"><div class="tag">缓冲 · 5%</div><div class="big">5%</div><div>美元短债/现金</div><div class="small" style="opacity:.9;margin-top:6px">流动性/再平衡，不是收益来源</div></div>
+      </div>
+      <div class="callout">⚠️ 黄金 20%、美股 15% 是<b>战略配置</b>，不是"随便挑的 ETF"；它们各有一个上限，不能因为一年行情就加到 40%。</div>
+    </div>
+    <div class="card">
+      <h3>🎮 配对游戏：每个角色靠什么赚钱？</h3>
+      <p class="muted small">先点左边资产，再点右边对应的赚钱方式。</p>
+      <div class="match" id="matchGame"></div>
+      <div id="matchMsg" class="small muted" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <h3>翻转卡片：四个角色</h3>
+      <div class="grid4" id="flipCards"></div>
+    </div>
+    <div class="card">
+      <button class="btn primary" data-done="l1">✅ 标记本课完成</button>
+    </div>
+  </section>
+
+  <!-- L2 -->
+  <section class="lesson" id="l2">
+    <div class="lesson-head"><div class="lesson-icon">🍰</div><div><h2>第 2 课 · 钱怎么分：60/20/15/5</h2><div class="sub">8 分钟 · 自己动手分配</div></div></div>
+    <div class="card">
+      <h3>🎮 配置器：拖动滑块，凑出 100%</h3>
+      <p class="muted small">看看不同比例下，组合的"性格"会怎样变化；点"恢复推荐"回到 60/20/15/5。</p>
+      <div id="allocator"></div>
+      <div class="sum-bar" id="sumBar"></div>
+      <div class="legend">
+        <span><b style="background:#c0392b"></b>ETF轮动</span>
+        <span><b style="background:#c9a227"></b>黄金</span>
+        <span><b style="background:#1f77b4"></b>美股</span>
+        <span><b style="background:#2e8b57"></b>现金</span>
+      </div>
+      <div id="allocMsg" style="margin-top:12px"></div>
+      <div class="btns" style="margin-top:10px">
+        <button class="btn primary" onclick="LD.resetAlloc()">恢复推荐 60/20/15/5</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>为什么不是"平均分"？</h3>
+      <ul>
+        <li><b>ETF 轮动 60%</b>：A 股核心，负责长期收益与低波；</li>
+        <li><b>黄金 20%</b>：与 A 股/美股相关性低，危机时对冲；</li>
+        <li><b>美股 15%</b>：与 A 股不同步，增加弹性（但波动大，权重不能高）；</li>
+        <li><b>现金 5%</b>：流动性、再平衡的缓冲；0 息口径下约拖 0.3pp，不是收益来源。</li>
+      </ul>
+      <div class="callout">📌 记住：<b>风险贡献 ≠ 权重</b>。15% 的美股可能贡献约 25% 的组合风险。</div>
+    </div>
+    <div class="card"><button class="btn primary" data-done="l2">✅ 标记本课完成</button></div>
+  </section>
+
+  <!-- L3 -->
+  <section class="lesson" id="l3">
+    <div class="lesson-head"><div class="lesson-icon">🧾</div><div><h2>第 3 课 · 约束与口径：为什么数字不是 9%</h2><div class="sub">8 分钟 · 学会看"口径"</div></div></div>
+    <div class="card">
+      <p>你可能在网上看到过"年化 9.3%""12.5%"甚至"24.1%"。这些数字要么用了旧代码，要么口径不对。下面是修正后的三种口径：</p>
+      <div class="grid3" id="scopeCards"></div>
+      <p class="small muted" style="margin-top:10px">推荐：Scope A（6.06%）。如果合规要求"全持仓单只 ≤10%"，用 4.3%–4.7%；"账户单只 10%"约 3.3%。</p>
+    </div>
+    <div class="card">
+      <h3>三个必须懂的口径</h3>
+      <table class="t">
+        <tr><th>口径</th><th>含义</th><th>影响</th></tr>
+        <tr><td>0 息</td><td>闲置资金买国债/511010，但业绩不计利息</td><td>避免用现金收益撑高收益</td></tr>
+        <tr><td>Scope A</td><td>单只 10% 只约束 ETF 轮动组合内 ETF</td><td>黄金/美股 sleeve 不受此限</td></tr>
+        <tr><td>含约束</td><td>总黄金/QDII ≤30%、单日 ≤1% 成交额</td><td>比"无约束"低约 0.4–0.5pp</td></tr>
+      </table>
+      <div class="callout bad">🚫 不要再使用 9.3%/12.5%/24.1% 做计划；它们不可复现。</div>
+    </div>
+    <div class="card"><button class="btn primary" data-done="l3">✅ 标记本课完成</button></div>
+  </section>
+
+  <!-- L4 -->
+  <section class="lesson" id="l4">
+    <div class="lesson-head"><div class="lesson-icon">🗓️</div><div><h2>第 4 课 · 每天/每周/每月做什么</h2><div class="sub">7 分钟 · SOP 是执行力的核心</div></div></div>
+    <div class="card">
+      <table class="t">
+        <tr><th>时间</th><th>做什么</th><th>耗时</th></tr>
+        <tr><td>每天收盘后</td><td>记 ETF 轮动组合净值；算波动刹车；看趋势仓信号</td><td>10 分钟</td></tr>
+        <tr><td>每周五</td><td>看沪深300 200 日均线（总开关）；查 513100 溢价</td><td>10 分钟</td></tr>
+        <tr><td>每月首个交易日</td><td>轮动B 换 1 只</td><td>15 分钟</td></tr>
+        <tr><td>每 40 个交易日</td><td>轮动A 换 3 只</td><td>20 分钟</td></tr>
+        <tr><td>每季度末</td><td>再平衡到 60/20/15/5</td><td>20 分钟</td></tr>
+        <tr><td>每年 1 月</td><td>重选 40 只基金池</td><td>60 分钟</td></tr>
+      </table>
+      <div class="callout">🔑 下单纪律：<b>收盘确认信号，次日开盘执行</b>；不盘中追高，不临时改规则。</div>
+    </div>
+    <div class="card">
+      <h3>🎮 每日检查清单（勾选会保存在本机）</h3>
+      <div id="checklist"></div>
+      <div class="btns" style="margin-top:12px"><button class="btn ghost small" onclick="LD.resetCheck()">重置清单</button></div>
+    </div>
+    <div class="card"><button class="btn primary" data-done="l4">✅ 标记本课完成</button></div>
+  </section>
+
+  <!-- L5 -->
+  <section class="lesson" id="l5">
+    <div class="lesson-head"><div class="lesson-icon">🛑</div><div><h2>第 5 课 · 波动刹车：什么时候减仓</h2><div class="sub">8 分钟 · 全策略最关键的风控</div></div></div>
+    <div class="card">
+      <p>一句话：<b>波动大就少买一点，波动小也不急着加回</b>。只作用于 ETF 轮动组合（60%），黄金/美股按各自均线。</p>
+      <div class="grid2">
+        <div>
+          <h3>公式（不用背，填模板即可）</h3>
+          <div class="code" style="margin:0">每天收益率 = 今天净值 ÷ 昨天净值 − 1
+20 天波动 = 最近 20 个收益率的波动幅度 × √244
+仓位系数 = 8% ÷ 20 天波动（大于 1 按 1 算）</div>
+        </div>
+        <div>
+          <h3>🎮 刹车计算器</h3>
+          <div class="slider-row"><span>20 天波动</span><input type="range" id="vtRange" min="4" max="25" value="8" step="0.5"><span id="vtVol">8.0%</span></div>
+          <div class="vt-bar"><i id="vtBar"></i></div>
+          <div style="display:flex;gap:24px;align-items:flex-end">
+            <div><div class="muted small">仓位系数</div><div class="vt-num" id="vtCoef">100%</div></div>
+            <div><div class="muted small">建议仓位</div><div class="vt-num" id="vtPos" style="color:var(--green)">100%</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="callout">📌 实际触发：约 1/3 的交易日会降仓，一年约 3–4 次明显降仓；不会天天动。</div>
+    </div>
+    <div class="card">
+      <h3>三条纪律</h3>
+      <ol>
+        <li><b>只降不加</b>：降仓当天不买回，等下一个调仓日；</li>
+        <li><b>10 个百分点阈值</b>：系数变化小于 10pp 不调，省交易成本；</li>
+        <li><b>只作用于 ETF 轮动组合</b>：黄金/美股/美元短债不参与。</li>
+      </ol>
+    </div>
+    <div class="card"><button class="btn primary" data-done="l5">✅ 标记本课完成</button></div>
+  </section>
+
+  <!-- L6 -->
+  <section class="lesson" id="l6">
+    <div class="lesson-head"><div class="lesson-icon">🧰</div><div><h2>第 6 课 · 通达信 / 富途 怎么用</h2><div class="sub">10 分钟 · 工具只是工具，纪律才是核心</div></div></div>
+    <div class="card">
+      <h3>通达信：一次性设置</h3>
+      <ol>
+        <li>打开通达信 → 功能 → 公式系统 → 公式管理器（Ctrl+F）；</li>
+        <li>技术指标公式 → 其它类型 → 新建；</li>
+        <li>填名称/画线方法 → 粘贴公式 → 测试 → 确定；</li>
+        <li>回 K 线图，输入公式名回车调用。</li>
+      </ol>
+      <p class="small muted">提醒：用复权价；不要覆盖系统公式；测试不通过先查中文标点。</p>
+    </div>
+    <div class="card">
+      <h3>四个常用指标（点"复制"可直接粘贴）</h3>
+      <div id="tdxList"></div>
+    </div>
+    <div class="card">
+      <h3>富途：自选分组与条件单</h3>
+      <ol>
+        <li>自选 → 新建分组：ETF轮动组合、美股、黄金；</li>
+        <li>个股页 → 指标 → 指标管理 → 新建，主图粘 MA20/60/200；</li>
+        <li>条件单：黄金 20 日线上穿 60 日线 → 提醒；下穿 → 卖出；</li>
+        <li>美股跌破 200 日线 → 提醒赎回；</li>
+        <li>每天看一眼条件单列表是否触发。</li>
+      </ol>
+      <div id="futuList"></div>
+      <div class="callout good">✅ 富途用 <code>CLOSE</code>，不是 <code>C</code>；条件单只负责防守，买入仍手动确认。</div>
+    </div>
+    <div class="card"><button class="btn primary" data-done="l6">✅ 标记本课完成</button></div>
+  </section>
+
+  <!-- L7 -->
+  <section class="lesson" id="l7">
+    <div class="lesson-head"><div class="lesson-icon">🧯</div><div><h2>第 7 课 · 风控与心态：什么时候停下来</h2><div class="sub">6 分钟 · 规则替你踩刹车</div></div></div>
+    <div class="card">
+      <table class="t">
+        <tr><th>情况</th><th>动作</th></tr>
+        <tr><td>组合从最高点回撤 10%</td><td>暂停加仓，复盘原因</td></tr>
+        <tr><td>回撤 15%</td><td>风险资产减半（A股/美股/黄金各卖一半）</td></tr>
+        <tr><td>当年池子 &lt;10 只</td><td>只做 ETF 轮动 + 黄金（70/30），不加美股/美元短债</td></tr>
+        <tr><td>数据/软件出问题</td><td>暂停交易，先修工具</td></tr>
+      </table>
+      <div class="callout bad">📉 回撤 10% 不是"清仓"，是"暂停加仓、复盘"；15% 才减半。</div>
+    </div>
+    <div class="card">
+      <h3>🎮 情景决策：你会怎么做？</h3>
+      <div id="scenarios"></div>
+    </div>
+    <div class="card">
+      <h3>三个心态陷阱</h3>
+      <ul>
+        <li><b>追涨</b>：看到涨了才买，往往买在高点；</li>
+        <li><b>损失厌恶</b>：亏了不肯卖，越套越深；</li>
+        <li><b>过度自信</b>：一年赚钱就加杠杆、改规则。</li>
+      </ul>
+    </div>
+    <div class="card"><button class="btn primary" data-done="l7">✅ 标记本课完成</button></div>
+  </section>
+
+  <!-- Exam -->
+  <section class="lesson" id="exam">
+    <div class="lesson-head"><div class="lesson-icon">🎓</div><div><h2>结业测验：10 题</h2><div class="sub">答对 8 题及以上获得徽章</div></div></div>
+    <div class="card">
+      <div id="examBox"></div>
+      <div class="btns" style="margin-top:14px">
+        <button class="btn primary" onclick="LD.submitExam()">提交测验</button>
+        <button class="btn ghost" onclick="LD.resetExam()">重做</button>
+      </div>
+      <div id="examResult" style="margin-top:14px"></div>
+    </div>
+    <div class="card">
+      <h3>徽章墙</h3>
+      <div class="badges" id="badges"></div>
+    </div>
+  </section>
+
+  <!-- Glossary -->
+  <section class="lesson" id="glossary">
+    <div class="lesson-head"><div class="lesson-icon">📖</div><div><h2>名词小词典</h2><div class="sub">看不懂就搜这里</div></div></div>
+    <div class="card">
+      <input class="search" id="gsearch" placeholder="搜索：均线、回撤、溢价、Scope A …">
+      <div class="grid3" id="glossaryBox" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- Downloads -->
+  <section class="lesson" id="downloads">
+    <div class="lesson-head"><div class="lesson-icon">📦</div><div><h2>资料下载</h2><div class="sub">操作手册、波动刹车模板、资料包</div></div></div>
+    <div class="card" id="downloadsBox"></div>
+    <div class="card">
+      <h3>怎么用这些资料</h3>
+      <ul>
+        <li><b>PDF</b>：打印放在桌上，按第 4 课 SOP 执行；</li>
+        <li><b>PPT</b>：内部培训/讲解用；</li>
+        <li><b>Markdown</b>：全文检索，方便改；</li>
+        <li><b>Excel 模板</b>：每天填净值，自动算波动刹车；</li>
+        <li><b>资料包 zip</b>：手册 + 模板 + 网站源码。</li>
+      </ul>
+    </div>
+  </section>
+
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="dis">
+      ⚠️ 风险提示：本站内容来自历史回测与策略研究，仅用于学习，<b>不构成投资建议</b>。回测有幸存者偏差、参数选择偏差，未来收益可能低于回测；5% 分位年化约 3.25%，最大回撤 5% 分位约 −14.4%。不保本、不承诺收益。
+    </div>
+    <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <div>灵动三擎 · 新手训练营 · B v2 口径（0 息 / Scope A / 含约束）</div>
+      <div>开源项目 · 数据与方法见仓库 README</div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
